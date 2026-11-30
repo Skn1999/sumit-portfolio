@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import ChromeSeg from "./ChromeSeg";
+import PillDock from "./PillDock";
 import { asset, reduceMotion } from "../lib";
 import type { CaseStudy } from "../data/cases";
 import type { CaseWall as Wall, WallItem } from "../data/caseWalls";
@@ -361,9 +361,7 @@ export default function CaseWall({ c, w, footer }: { c: CaseStudy; w: Wall; foot
 
       <CoverVideo cover={w.cover} />
 
-      <div className="wrap mode-row">
-        <ChromeSeg label="Reading mode" options={MODES} value={mode} onChange={setMode} />
-      </div>
+      <PillDock label="Reading mode" options={MODES} value={mode} onChange={setMode} />
 
       <div ref={storyRef}>
         {!full && (

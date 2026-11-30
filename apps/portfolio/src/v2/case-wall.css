@@ -11,9 +11,27 @@
 .v2-cs.cw .cvf { position: relative; aspect-ratio: 16 / 9; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(50, 64, 79, .08); }
 .v2-cs.cw .cvf video, .v2-cs.cw .cvf img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
 
-/* reading-mode pill: stays under the dock while reading */
-.v2-cs.cw .mode-row { display: flex; justify-content: flex-start; padding-bottom: 20px; position: sticky; top: 84px; z-index: 6; pointer-events: none; }
-.v2-cs.cw .mode-row .v2-cseg { pointer-events: auto; }
+/* reading-mode pill: rides up with the page, then joins the dock like two drops merging (PillDock.tsx) */
+.v2-cs.cw .mode-row { display: flex; justify-content: flex-start; padding-bottom: 20px; }
+.v2-pd-slot { display: inline-block; flex: none; }
+.v2-pd-pill { display: inline-block; border-radius: 999px; pointer-events: auto; }
+/* while it docks: fixed, moved and scaled every frame */
+.v2-pd-pill:not(.is-free) { position: fixed; left: 0; top: 0; z-index: 49; transform-origin: 50% 50%; will-change: transform; }
+/* resting in the page: the same body the goo layer draws, in CSS */
+.v2-pd-pill.is-free { background: linear-gradient(rgba(255, 255, 255, .95), rgba(243, 245, 247, .95));
+  box-shadow: inset 0 0 0 1px rgba(13, 17, 23, .09), 0 10px 20px rgba(13, 17, 23, .12), 0 1px 2px rgba(13, 17, 23, .06); }
+html.dark .v2-pd-pill.is-free { background: linear-gradient(rgba(35, 42, 51, .97), rgba(22, 27, 34, .97));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10), 0 12px 26px rgba(0, 0, 0, .5); }
+/* the pill's own glass is off: its body is drawn by the wrapper or the goo layer */
+.v2-pd-pill .v2-cseg { background: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
+/* one liquid surface under the dock and the moving pill */
+.v2-pd-goo { position: fixed; inset: 0; z-index: 48; pointer-events: none; opacity: .95;
+  filter: drop-shadow(0 10px 20px rgba(13, 17, 23, .13)) drop-shadow(0 1px 2px rgba(13, 17, 23, .06)); }
+html.dark .v2-pd-goo { opacity: .97; filter: drop-shadow(0 12px 26px rgba(0, 0, 0, .5)); }
+.v2-pd-goo svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* on these pages the goo layer draws the dock's body, so its own glass and rim are off */
+html.v2-pd-on .v2-dock { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+html.v2-pd-on .v2-dock-fx { display: none; }
 .v2-cs.cw[data-full="true"] .side { top: 148px; }
 
 /* ---- 30 sec read: story column + sticky wall ---- */
@@ -96,7 +114,7 @@
 @media (max-width: 760px) {
   .v2-cs.cw .meta.m3 { grid-template-columns: 1fr 1fr; }
   .v2-cs.cw .cw-cover { padding-bottom: 24px; }
-  .v2-cs.cw .mode-row { justify-content: center; top: 70px; padding: 6px 0 10px; }
+  .v2-cs.cw .mode-row { justify-content: center; padding: 6px 0 10px; }
   .v2-cs.cw .story { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .v2-cs.cw .wallv { display: none; }
   .v2-cs.cw .st-text { padding-bottom: 24px; }
