@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowUpRight, BookOpen, LayoutGrid, Moon, Sun } from "lucide-react";
+import { ArrowUpRight, Code, Moon, PenTool, Sun } from "lucide-react";
 import { useTheme } from "@/contexts/ThemeContext";
 import { asset, RESUME_URL } from "../lib";
 // Quick actions (Ctrl + K) imports commented out for now:
@@ -8,13 +8,20 @@ import { asset, RESUME_URL } from "../lib";
 // import { openQuickActions, shortcutLabel } from "../lib";
 import { useChromeRim } from "../chrome";
 
-/** `fold`: hidden in Reader mode (the letter has no chapters to jump to, and contact lives in the footer). */
+/** `fold`: hidden in the Engineering view (the letter has no chapters to jump to). */
 export type DockItem = { label: string; to: string; key: string; external?: boolean; fold?: boolean };
 
 const ITEMS: DockItem[] = [
   { key: "work", label: "Work", to: "/#work", fold: true },
   { key: "resume", label: "Résumé", to: RESUME_URL, external: true },
-  { key: "contact", label: "Contact", to: "/#contact", fold: true },
+  // Contact commented out for now (the contact footer is hidden too):
+  // { key: "contact", label: "Contact", to: "/#contact", fold: true },
+];
+
+/** The two views of the homepage: the full Design layout, and the Engineering letter ("reader" on). */
+const VIEWS = [
+  { label: "Design", icon: <PenTool size={17} aria-hidden="true" /> },
+  { label: "Engineering", icon: <Code size={17} aria-hidden="true" /> },
 ];
 
 type Props = {
@@ -103,14 +110,13 @@ export default function Dock({ active, reader }: Props) {
           )
         )}
         <span className="v2-dock-sep" aria-hidden="true" />
-        {reader && (
-          // Like the theme toggle, the icon shows where a click takes you; the pressed state shows Reader mode is on.
-          <button type="button" className="v2-icon-btn" aria-pressed={reader.on} onClick={() => reader.set(!reader.on)}
-            aria-label="Reader mode" title={reader.on ? "Back to the full layout" : "Reader mode: just the letter"}>
-            <span className="v2-ic" data-show={!reader.on}><BookOpen size={17} /></span>
-            <span className="v2-ic" data-show={reader.on}><LayoutGrid size={17} /></span>
+        {reader && VIEWS.map((v, i) => (
+          // Design / Engineering switch: icon plus a word, the current view pressed. The words hide on small phones.
+          <button key={v.label} type="button" className="v2-icon-btn v2-view-btn" aria-pressed={reader.on === (i === 1)}
+            onClick={() => reader.set(i === 1)} aria-label={`${v.label} view`} title={`${v.label} view`}>
+            {v.icon}<span className="v2-view-lbl" aria-hidden="true">{v.label}</span>
           </button>
-        )}
+        ))}
         <button type="button" className="v2-icon-btn" onClick={toggleTheme} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
           title={dark ? "Light theme" : "Dark theme"}>
           {dark ? <Sun size={17} /> : <Moon size={17} />}

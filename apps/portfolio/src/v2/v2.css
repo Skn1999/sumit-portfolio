@@ -124,6 +124,9 @@ html.dark .v2 {
 .v2-icon-btn:hover { color: var(--ink); }
 .v2-icon-btn { transition: background 200ms var(--ease), color 200ms var(--ease), box-shadow 200ms var(--ease); }
 .v2-icon-btn[aria-pressed="true"] { color: var(--ink); background: var(--glass-pill); box-shadow: 0 0 0 1px var(--glass-edge), 0 1px 0 var(--glass-hi) inset; }
+/* Design / Engineering switch: an icon button that also carries a word */
+.v2-icon-btn.v2-view-btn { width: auto; padding: 0 12px 0 10px; gap: 6px; display: inline-flex; align-items: center; border-radius: 999px; font-family: var(--f-body); font-size: 14px; }
+.v2-view-btn .v2-view-lbl { line-height: 1; }
 .v2-dock-item .v2-dock-ext { display: inline-block; margin-left: 3px; vertical-align: -1px; opacity: 0.6; }
 
 /* Reader mode morph (spec: canvas "Dock motion").
@@ -244,6 +247,8 @@ html.dark .v2 {
   .v2-dock-sep { margin: 0 4px; height: 22px; }
   .v2-dock-me { width: 34px; height: 34px; }
   .v2-icon-btn { width: 30px; height: 30px; }
+  .v2-icon-btn.v2-view-btn { padding: 0; width: 30px; justify-content: center; }
+  .v2-view-btn .v2-view-lbl { display: none; }
   .v2-name { font-size: 44px; line-height: 1.02; }
   .v2-intro { font-size: 16px; }
   .v2-hero { padding-top: 20px; gap: 28px; padding-bottom: 64px; }
