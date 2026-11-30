@@ -2,10 +2,11 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { useChromeRim } from "../chrome";
 import { useIsDark } from "../lib";
 
-type Props = { label: string; options: string[]; value: number; onChange: (i: number) => void };
+type Props = { label: string; options: string[]; value: number; onChange: (i: number) => void; plain?: boolean };
 
-/** Segmented control in the dock's visual language: frosted glass, chrome rim shader, sliding pill. */
-export default function ChromeSeg({ label, options, value, onChange }: Props) {
+/** Segmented control in the dock's visual language: frosted glass, chrome rim shader, sliding pill.
+    `plain`: no glass or rim of its own (the pill morph draws its body). */
+export default function ChromeSeg({ label, options, value, onChange, plain }: Props) {
   const dark = useIsDark();
   const fx = useRef<HTMLCanvasElement>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -38,7 +39,7 @@ export default function ChromeSeg({ label, options, value, onChange }: Props) {
 
   return (
     <div className="v2-cseg" role="group" aria-label={label} ref={root} onKeyDown={onKey}>
-      <canvas className="fx" ref={fx} aria-hidden="true" />
+      {!plain && <canvas className="fx" ref={fx} aria-hidden="true" />}
       <span className="ind" aria-hidden="true" style={{ transform: `translateX(${ind?.x ?? 0}px)`, width: ind?.w ?? 0, opacity: ind ? 1 : 0 }} />
       {options.map((o, i) => (
         <button key={o} type="button" aria-pressed={i === value} onClick={() => onChange(i)}>{o}</button>

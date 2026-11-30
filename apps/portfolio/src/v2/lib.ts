@@ -25,13 +25,21 @@ export const READER_KEY = "v2-reader-mode";
 export function useReaderMode(): [boolean, (v: boolean) => void] {
   const [on, setOn] = useState<boolean>(() => {
     if (typeof window === "undefined") return false;
+    // ?mode=eng (or the old ?mode=reader) opens the Engineering view; ?mode=design the Design view.
     const q = new URLSearchParams(window.location.search).get("mode");
-    if (q) return q === "reader";
+    if (q === "eng" || q === "reader") return true;
+    if (q === "design") return false;
     try { return localStorage.getItem(READER_KEY) === "1"; } catch { return false; }
   });
   const set = (v: boolean) => {
     setOn(v);
     try { localStorage.setItem(READER_KEY, v ? "1" : "0"); } catch { /* storage unavailable */ }
+    // Keep the link shareable: the address always says which view is showing.
+    try {
+      const u = new URL(window.location.href);
+      u.searchParams.set("mode", v ? "eng" : "design");
+      window.history.replaceState(window.history.state, "", u);
+    } catch { /* history unavailable */ }
   };
   return [on, set];
 }
