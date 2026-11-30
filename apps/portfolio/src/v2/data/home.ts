@@ -5,8 +5,9 @@ import { asset } from "../lib";
 export const HERO_INTRO =
   "Curious about too many things — and that’s the point. I help teams figure out what’s actually worth building, then take fuzzy concepts all the way to fast, accessible, beautifully crafted software.";
 
-export const TOC = [
-  { href: "#contact", label: "Next", meta: "Open", pulse: true },
+export const TOC: { href: string; label: string; meta: string; pulse?: boolean }[] = [
+  // Points at the contact footer, which is commented out for now:
+  // { href: "#contact", label: "Next", meta: "Open", pulse: true },
   { href: "#approach", label: "How I work", meta: "Approach" },
   { href: "#work", label: "Selected work", meta: "Cases" },
   { href: "#scanner", label: "On being a scanner", meta: "Intro" },
