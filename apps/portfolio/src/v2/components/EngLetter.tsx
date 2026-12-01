@@ -102,6 +102,23 @@ const SKILLS: [string, string][] = [
   ["AI-assisted building", "Claude · Cursor · v0"],
   ["Design", "Product design · Design systems · Prototyping · WCAG accessibility"],
 ];
+/** Work history, newest first: a quiet list right after the intro, so engineering recruiters see it before the projects. */
+type Job = { when: string; co: string; href?: string; role: string; line: string; stack: string };
+const JOBS: Job[] = [
+  { when: "Jun 2025 – Aug 2026", co: "Groundwork", href: "/projects/groundwork", role: "Co-founder, Product Engineer",
+    line: "An AI-assisted workflow that turns stakeholder context into reviewable pull requests.",
+    stack: "React · TypeScript · Node.js · GitHub Actions · Claude Code · WCAG" },
+  { when: "Mar – May 2026", co: "Deda Next", href: "/projects/ediaqi-decision-support-system", role: "Product Design Researcher",
+    line: "An air-quality dashboard and in-room display for the EU EDIAQI project, tested with 200 people.",
+    stack: "UX research → Problem hypotheses → User journeys → Concepts → Prototypes · Figma" },
+  { when: "Sep 2024 – Dec 2025", co: "Freelance", role: "Consultant",
+    line: "Kept client websites in Google’s ‘good’ Core Web Vitals range, and restructured a B2B SaaS site so visitors reach sign-up or contact in under five steps.",
+    stack: "HTML · CSS · JavaScript · React · SEO · Branding" },
+  { when: "May 2020 – Jul 2024", co: "Optmyzr", href: "/projects/optmyzr-dashboard-migration", role: "Front-end intern → Full-stack Engineer",
+    line: "Owned the PPC Benchmark tool end to end (11% higher sales-call conversion), built the CRM data integrations (13% more connector additions) and a shared component library used across five tools.",
+    stack: "React · TypeScript · Redux · C#/.NET · SQL" },
+];
+
 const ext = (h: string) => /^https?:/.test(h);
 function WorkItem({ w }: { w: Work }) {
   const a = ext(w.href)
@@ -121,6 +138,18 @@ export default function EngLetter({ toDesign }: { toDesign: () => void }) {
         <div>
           <Para id="hi">Hi, I’m Sumit.</Para>
           <Para id="intro">I’m a product engineer who does the design too. I help teams figure out what’s actually worth building, then take fuzzy concepts all the way to fast, accessible, beautifully crafted software.</Para>
+          <ol className="v2-eng-xp" aria-label="Work history">
+            {JOBS.map((j) => (
+              <li key={j.co}>
+                <span className="yr">{j.when}</span>
+                <div>
+                  <div className="h">{j.href ? <Link className="co" to={j.href}>{j.co}</Link> : <span className="co">{j.co}</span>} <span className="ro">{j.role}</span></div>
+                  <p className="ln">{j.line}</p>
+                  <span className="st">{j.stack}</span>
+                </div>
+              </li>
+            ))}
+          </ol>
           <Para id="optmyzr">Before grad school I spent four years at <Link to="/projects/optmyzr-dashboard-migration">Optmyzr</Link>, growing from front-end intern to Full-stack Engineer. That’s where I learned what slow software costs people — and how to fix it in the code.</Para>
           <Para>Since then I’ve been a freelance consultant working on custom projects with different clients, and in 2026 I joined <Link to="/projects/ediaqi-decision-support-system">Deda Next</Link> (Dedagroup) in Trento on the EU Horizon Europe EDIAQI project, where I designed an air-quality dashboard and an in-room display tested with 200 participants, and documented a reusable component framework for the engineering team.</Para>
           <p>The work I’m most proud of:</p>
