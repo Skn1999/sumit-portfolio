@@ -37,3 +37,28 @@
 @media (prefers-reduced-motion: reduce) {
   .v2-eng-ph, .v2-eng-ph[data-in="true"], .v2-eng-ph[data-in="true"]:hover { transform: none; transition: opacity 300ms ease-out; }
 }
+
+
+/* Work history: one quiet list between the intro and the rest of the letter (canvas "Engineering view · work history"). */
+.v2-eng-xp { list-style: none; margin: 6px 0 34px !important; padding: 0; border-top: 1px solid var(--rule); }
+.v2-eng-xp li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.v2-eng-xp .yr { font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 4px; white-space: nowrap; }
+.v2-eng-xp .h { font-size: 16px; line-height: 1.5; }
+.v2-eng-xp .co { font-weight: 600; color: var(--ink); text-decoration: none; }
+.v2-eng-xp a.co:hover { color: var(--accent); }
+.v2-eng-xp .ro { color: var(--muted); }
+.v2-eng-xp .ln { font-size: 14px; line-height: 1.55; color: var(--muted); margin: 2px 0 0; max-width: 60ch; }
+.v2-eng-xp .st { display: block; margin-top: 6px; font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+@media (max-width: 640px) {
+  .v2-eng-xp li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 12px 0; }
+  .v2-eng-xp .yr { padding-top: 0; }
+  .v2-eng-xp .ln { font-size: 12px; }
+}
+
+/* More air between the letter's paragraphs (was 18px). */
+.v2-eng-letter .v2-letter p:not(.ln) { margin-bottom: 28px; }
+.v2-eng-letter .v2-wl { margin-bottom: 28px !important; }
+@media (max-width: 640px) {
+  .v2-eng-letter .v2-letter p:not(.ln) { margin-bottom: 24px; }
+  .v2-eng-letter .v2-wl { margin-bottom: 24px !important; }
+}
